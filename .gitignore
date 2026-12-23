@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.python-version
+.venv/
+venv/
+env/
+
+# Tests and tooling
+.coverage
+htmlcov/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Environment and local configuration
+.env
+.env.*
+!.env.example
+.vscode/
+.idea/
+*.local
+
+# Logs and runtime files
+*.log
+logs/
+tmp/
+passenger.log
+
+# Hosting-specific configuration
+mcp/.htaccess
+
+# Agent/plugin runtime artifacts
+.github/modernize/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini

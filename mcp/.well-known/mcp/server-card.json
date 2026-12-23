@@ -1,0 +1,17 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+  "name": "es.juancarlosmacias/portfolio",
+  "title": "Juan Carlos Macías | Full Stack Developer & AI Solutions",
+  "description": "Conoce a Juan Carlos Macías, desarrollador Full Stack especializado en desarrollo web, inteligencia artificial generativa, integración de modelos LLM, sistemas RAG y automatización de procesos. Explora proyectos reales, soluciones tecnológicas, servicios profesionales y artículos técnicos sobre React, Next.js, JavaScript, PHP, Python, Java, IA y MLOps. Servidor MCP público de solo lectura para que asistentes de IA, empresas y potenciales clientes descubran su experiencia, capacidades y soluciones digitales.",
+  "version": "1.30.0",
+  "websiteUrl": "https://www.juancarlosmacias.es/",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.juancarlosmacias.es/mcp",
+      "supportedProtocolVersions": [
+        "2025-06-18"
+      ]
+    }
+  ]
+}
