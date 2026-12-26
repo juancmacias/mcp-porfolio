@@ -1,5 +1,26 @@
 # Usar el servidor MCP desde la consola
 
+## Consultar métricas privadas
+
+Tras desplegar la versión con métricas, el servidor registra conexiones y
+llamadas anónimas en `logs/mcp-usage.jsonl`. No guarda IP, consultas ni
+argumentos de herramientas.
+
+Desde el terminal del hosting:
+
+```bash
+python scripts/usage_report.py
+```
+
+Ejemplo limitado a los últimos 7 días:
+
+```bash
+python scripts/usage_report.py --since-days 7
+```
+
+El informe muestra inicializaciones, llamadas a herramientas, clientes
+declarados y estados HTTP.
+
 Servidor MCP:
 
 ```text

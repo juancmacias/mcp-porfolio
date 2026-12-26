@@ -5,6 +5,8 @@ import os
 import sys
 import threading
 
+from app.usage import usage_recorder
+
 PROJECT_ROOT = os.path.dirname(os.path.abspath(__file__))
 if PROJECT_ROOT not in sys.path:
     sys.path.insert(0, PROJECT_ROOT)
@@ -118,5 +120,11 @@ def application(environ, start_response):
         )
         return [body]
 
+    metadata = usage_recorder.capture_request(environ)
+
+    def track_status(status, headers, exc_info=None):
+        usage_recorder.record(environ, metadata, status)
+        return start_response(status, headers, exc_info)
+
     _start_lifespan()
-    return _wsgi_app(environ, start_response)
+    return _wsgi_app(environ, track_status)

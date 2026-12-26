@@ -145,6 +145,34 @@ Variables opcionales:
 
 No se necesitan secretos para las herramientas actuales.
 
+## Métricas privadas de uso
+
+El servidor registra métricas anónimas en `logs/mcp-usage.jsonl`:
+
+- Hora UTC.
+- Tipo de petición MCP.
+- Nombre de la herramienta invocada.
+- Nombre declarado por el cliente durante la inicialización.
+- Estado HTTP.
+- Huella no reversible del `User-Agent`.
+
+No se registran direcciones IP, consultas, argumentos de herramientas ni
+contenidos devueltos. El archivo no es público y está excluido de Git.
+
+Para consultar un resumen:
+
+```bash
+python scripts/usage_report.py
+```
+
+Para limitar el informe a los últimos 30 días:
+
+```bash
+python scripts/usage_report.py --since-days 30
+```
+
+Puedes cambiar el archivo con `MCP_USAGE_LOG_PATH`.
+
 ## Despliegue con Phusion Passenger
 
 El punto de entrada WSGI se encuentra en `passenger_wsgi.py`:
